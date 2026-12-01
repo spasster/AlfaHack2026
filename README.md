@@ -1,34 +1,44 @@
-# Умный кредитный кабинет предпринимателя
+# Smart credit cabinet for entrepreneurs
 
-Прототип цифрового кредитного конвейера для малого бизнеса. Клиент видит прогноз движения денег, получает предложение, оформляет заявку и следит за решением. Сотрудник банка работает с той же заявкой: проверяет данные, запрашивает документы, принимает решение и передаёт крупные суммы риск-менеджеру.
+A prototype of a digital credit pipeline for small business. The client sees a cash flow forecast, gets an offer, submits an application and follows the decision. A bank employee works with the same application: checks the data, requests documents, makes the decision and passes large amounts to a risk manager.
 
-Проект сделан для кейса «Умный кредитный кабинет предпринимателя» хакатона «Альфа-Будущее». Все люди, компании, операции и документы в демо вымышлены.
+The project was made for the case "Smart credit cabinet for entrepreneurs" at the Alfa Hack 2026 hackathon (Alfa-Bank), online stage 19-26.10.2026. The team did not pass to the final. All people, companies, transactions and documents in the demo are fictional.
 
-## Что можно проверить
+My part is the frontend: React 19, TypeScript, Vite, React Router, TanStack Query, the Alfa-Bank UI kit `@alfalab/core-components` and recharts for charts. The backend, scoring and mocks were written by other team members.
 
-- путь клиента от потребности в деньгах до подписания и симулированной выдачи;
-- автоматическое решение, ручную проверку, контрпредложение и отказ;
-- объяснение суммы и ставки без показа клиенту внутренних баллов;
-- загрузку выписки 1С из другого банка и пересчёт лимита;
-- работу бухгалтера по МЧД, андеррайтера, риск-менеджера и администратора правил;
-- прогноз кассового разрыва, сезонный график, чат, уведомления и документы;
-- версии правил и прогон изменений на синтетических клиентах до публикации.
+## What you can check
 
-Главный демонстрационный сценарий — кофейня ИП Иванова, логин `p3b`.
+- the client path from the need for money to signing and a simulated disbursement;
+- automatic decision, manual review, counteroffer and refusal;
+- explanation of the amount and rate without showing internal scores to the client;
+- upload of a 1C statement from another bank and recalculation of the limit;
+- work of an accountant under a power of attorney (MChD), an underwriter, a risk manager and a rules administrator;
+- cash gap forecast, seasonal schedule, chat, notifications and documents;
+- rule versions and a run of changes on synthetic clients before publishing.
 
-## Быстрый запуск
+The main demo scenario is the coffee shop of sole proprietor Ivanov, login `p3b`.
 
-### Требования
+## Tech stack
 
-| Что нужно | Требование |
+- Frontend: React 19, TypeScript, Vite, TanStack Query, `@alfalab/core-components`, recharts, Playwright for browser tests.
+- Backend: FastAPI, PostgreSQL 16, Alembic, an outbox worker, Python 3.12.
+- Mocks of external systems: Alfa, FNS (tax service), credit bureau, EGRUL (company register), MChD, including failure simulation.
+- Optional: an OpenAI-compatible LLM (Qwen through Ollama in the demo).
+- Run: Docker Compose, nginx serves the frontend.
+
+## Getting started
+
+### Requirements
+
+| What | Requirement |
 | --- | --- |
-| Docker | Docker Desktop или Docker Engine с Compose v2 |
-| Память | Не менее 8 ГБ, рекомендуется 12 ГБ |
-| GPU | Не нужен |
-| Свободные порты | `8080`, `8000`, `8100` |
-| Интернет | Нужен при первой сборке для загрузки образов и зависимостей |
+| Docker | Docker Desktop or Docker Engine with Compose v2 |
+| Memory | At least 8 GB, 12 GB recommended |
+| GPU | Not needed |
+| Free ports | `8080`, `8000`, `8100` |
+| Internet | Needed on the first build to download images and dependencies |
 
-На macOS лучше использовать путь из латинских символов. В некоторых версиях Docker Desktop BuildKit падает, если в полном пути есть кириллица. Обычная папка после клонирования репозитория подходит.
+On macOS use a path with Latin characters. In some versions of Docker Desktop BuildKit fails if the full path contains Cyrillic. An ordinary folder after cloning the repository works.
 
 ```bash
 git clone https://github.com/spasster/AlfaHack2026.git
@@ -36,124 +46,124 @@ cd AlfaHack2026
 docker compose up --build
 ```
 
-Первая сборка занимает несколько минут. Когда сервисы запустятся:
+The first build takes a few minutes. When the services are up:
 
-| Сервис | Адрес |
+| Service | Address |
 | --- | --- |
-| Кабинет клиента и банка | http://localhost:8080 |
-| API и Swagger | http://localhost:8000/docs |
-| Моки внешних систем | http://localhost:8100/docs |
+| Client and bank cabinet | http://localhost:8080 |
+| API and Swagger | http://localhost:8000/docs |
+| Mocks of external systems | http://localhost:8100/docs |
 
-### Материалы API
+### API materials
 
-- интерактивный Swagger запущенного стенда: http://localhost:8000/docs;
-- статическая схема: [docs/openapi.json](docs/openapi.json);
-- Postman-коллекция: [docs/postman/Smart_Credit_Cabinet.postman_collection.json](docs/postman/Smart_Credit_Cabinet.postman_collection.json).
+- interactive Swagger of the running stand: http://localhost:8000/docs;
+- static schema: [docs/openapi.json](docs/openapi.json);
+- Postman collection: [docs/postman/Smart_Credit_Cabinet.postman_collection.json](docs/postman/Smart_Credit_Cabinet.postman_collection.json).
 
-Импортируйте коллекцию в Postman и запускайте запросы внутри выбранного сценария сверху вниз. Переменная `baseUrl` уже настроена на `http://localhost:8000`; токены, идентификаторы бизнеса, предложения, заявки и согласования сохраняются автоматически. Для полного прогона лучше начать с чистой базы. В запросе загрузки выписки нужно выбрать локальный файл `data/statements/p3b_other_bank_1c.txt`.
+Import the collection into Postman and run the requests inside the chosen scenario from top to bottom. The `baseUrl` variable is already set to `http://localhost:8000`. Tokens, business IDs, offers, applications and approvals are saved automatically. For a full run start with a clean database. In the statement upload request choose the local file `data/statements/p3b_other_bank_1c.txt`.
 
-Если API изменился, материалы можно пересобрать из корня репозитория:
+If the API changed, rebuild the materials from the repository root:
 
 ```bash
 python tools/export_api_materials.py
 ```
 
-Остановить проект:
+Stop the project:
 
 ```bash
 docker compose down
 ```
 
-Удалить демо-заявки и начать с чистой базы — кнопка «Сбросить демо-стенд» внизу экрана входа (`POST /api/v1/demo/reset`): удаляет заявки, решения, чаты, документы, журнал, клиентов песочницы и новые версии правил, демо-учётки остаются. То же с пересозданием базы:
+To delete demo applications and start with a clean database use the "Reset demo stand" button at the bottom of the login screen (`POST /api/v1/demo/reset`). It deletes applications, decisions, chats, documents, the log, sandbox clients and new rule versions. Demo accounts stay. The same with recreating the database:
 
 ```bash
 docker compose down -v
 docker compose up --build
 ```
 
-## Проверка основного сценария
+## Walkthrough of the main scenario
 
-После чистого запуска весь путь занимает около пяти минут.
+After a clean start the whole path takes about five minutes.
 
-1. Откройте http://localhost:8080 и нажмите **«Начать с главного сценария»**.
-2. На главной странице посмотрите прогноз: 12 ноября кофейне не хватает денег на регулярные платежи.
-3. Выберите цель **«Закрыть кассовый разрыв»**, сумму `340 000 ₽` и срок `12 месяцев`.
-4. Дайте согласие на запрос данных в БКИ и ФНС и нажмите **«Рассчитать предложение»**.
-5. Кабинет предложит овердрафт с лимитом `270 000 ₽` и объяснит, чем ограничена сумма.
-6. Загрузите файл `data/statements/p3b_other_bank_1c.txt`. После учёта оборотов в другом банке лимит станет `360 000 ₽`.
-7. Выберите сумму `360 000 ₽`, оформите и отправьте заявку. Автоматический конвейер переведёт её в статус **«Одобрено»**.
-8. Введите код `0000` и подпишите договор.
-9. После симулированной выдачи появятся статус **«Деньги на счёте»**, договор и раздел **«Мой кредит»**.
+1. Open http://localhost:8080 and click **"Start with the main scenario"**.
+2. On the main page look at the forecast: on 12 November the coffee shop lacks money for regular payments.
+3. Choose the goal **"Close the cash gap"**, amount `340 000 RUB` and term `12 months`.
+4. Give consent to query the credit bureau and FNS and click **"Calculate offer"**.
+5. The cabinet offers an overdraft with a limit of `270 000 RUB` and explains what limits the amount.
+6. Upload the file `data/statements/p3b_other_bank_1c.txt`. After the turnover in the other bank is counted, the limit becomes `360 000 RUB`.
+7. Choose the amount `360 000 RUB`, create and send the application. The automatic pipeline moves it to the status **"Approved"**.
+8. Enter the code `0000` and sign the contract.
+9. After the simulated disbursement the status **"Money on the account"**, the contract and the section **"My loan"** appear.
 
-Слева внизу находится переключатель **«Кабинеты демо»**. Через него можно открыть кабинет андеррайтера, риск-менеджера или администратора правил. Справа находится панель **«Демо-сценарий»** с подсказками по текущему шагу.
+At the bottom left there is the **"Demo cabinets"** switch. Through it you can open the cabinet of the underwriter, risk manager or rules administrator. At the right there is the **"Demo scenario"** panel with hints for the current step.
 
-### Другие сценарии
+### Other scenarios
 
-| Логин | Что показывает |
+| Login | What it shows |
 | --- | --- |
-| `p1a` | Автоматическое одобрение оборотного кредита |
-| `p1b` | Контрпредложение и рефинансирование кредита другого банка |
-| `p2a` | Возвращение клиента с хорошей историей в Альфе |
-| `p2b` | Ручная проверка, запрос документов и чат |
-| `p3a_acc` → `p3a` | Бухгалтер готовит заявку, директор отправляет и подписывает |
-| `p3a` → `uw1` → `risk1` | Сумма выше 5 млн ₽ и второе одобрение |
-| `p_stop` | Отказ из-за действующей просрочки с объяснением дальнейших действий |
-| `admin1` | Редактор и версии правил, сравнение «было / стало» |
+| `p1a` | Automatic approval of a working capital loan |
+| `p1b` | Counteroffer and refinancing of a loan from another bank |
+| `p2a` | Returning client with a good history in Alfa |
+| `p2b` | Manual review, document request and chat |
+| `p3a_acc` -> `p3a` | The accountant prepares the application, the director sends and signs it |
+| `p3a` -> `uw1` -> `risk1` | Amount above 5 million RUB and a second approval |
+| `p_stop` | Refusal because of a current overdue debt, with an explanation of next actions |
+| `admin1` | Rules editor and versions, "was / became" comparison |
 
-Пароль для всех демо-учёток — `demo`. Код подписания — `0000`.
+The password for all demo accounts is `demo`. The signing code is `0000`.
 
-На экране входа также есть песочница: можно задать обороты, кредитную нагрузку и историю собственного синтетического клиента. Решение рассчитывается тем же движком, что и для готовых профилей.
+The login screen also has a sandbox: you can set turnover, credit load and history of your own synthetic client. The decision is calculated by the same engine as for the ready profiles.
 
-## Архитектура
+## Architecture
 
 ```mermaid
 flowchart LR
-  U[Клиент или сотрудник банка] --> N[React SPA / nginx]
+  U[Client or bank employee] --> N[React SPA / nginx]
   N --> A[FastAPI]
   A <--> D[(PostgreSQL 16)]
   W[Outbox worker] <--> D
-  W --> M[Локальные моки<br/>Альфа · ФНС · БКИ · ЕГРЮЛ · МЧД]
-  A --> E[Сервисы расчёта]
+  W --> M[Local mocks<br/>Alfa · FNS · Credit bureau · EGRUL · MChD]
+  A --> E[Calculation services]
   W --> E
-  W -. необязательно .-> L[OpenAI-совместимый LLM]
+  W -. optional .-> L[OpenAI-compatible LLM]
 ```
 
-| Компонент | Назначение |
+| Component | Purpose |
 | --- | --- |
-| `frontend/` | React-интерфейс клиента и банка, маршруты, запросы и браузерные тесты |
-| `backend/app/api/` | Авторизация, предложения, заявки, документы, чат, банк и правила |
-| `backend/app/services/` | Скоринг, прогноз, выписка 1С, объяснения и внешние интеграции |
-| `backend/app/worker.py` | Фоновая обработка событий из таблицы `outbox` |
-| `mocks/` | Локальные ответы Альфы, ФНС, БКИ, реестра и МЧД, включая симуляцию сбоев |
-| `data/` | Правила, синтетические персоны, эталон расчёта и демо-выписка |
+| `frontend/` | React interface of the client and the bank, routes, requests and browser tests |
+| `backend/app/api/` | Authorization, offers, applications, documents, chat, bank and rules |
+| `backend/app/services/` | Scoring, forecast, 1C statement, explanations and external integrations |
+| `backend/app/worker.py` | Background processing of events from the `outbox` table |
+| `mocks/` | Local answers of Alfa, FNS, credit bureau, register and MChD, including failure simulation |
+| `data/` | Rules, synthetic personas, calculation reference and demo statement |
 
-Основной API публикует OpenAPI и Swagger на `/docs`. Подробное описание компонентов находится в [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), модель данных и ER-диаграмма — в [docs/DATA_MODEL.md](docs/DATA_MODEL.md), статусы заявки — в [docs/STATES.md](docs/STATES.md), правила решения — в [docs/DECISION_RULES.md](docs/DECISION_RULES.md), допущения — в [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md).
+The main API publishes OpenAPI and Swagger at `/docs`. Detailed component description: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Data model and ER diagram: [docs/DATA_MODEL.md](docs/DATA_MODEL.md). Application statuses: [docs/STATES.md](docs/STATES.md). Decision rules: [docs/DECISION_RULES.md](docs/DECISION_RULES.md). Assumptions: [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md).
 
-### Как принимается решение
+### How the decision is made
 
-Скоринг и кредитное решение разделены. Детерминированный движок читает активную версию `rules.yaml`, рассчитывает риск, лимит, ставку и дальнейший маршрут. Правила хранятся в БД, а каждое решение содержит номер использованной версии.
+Scoring and the credit decision are separate. A deterministic engine reads the active version of `rules.yaml` and calculates risk, limit, rate and the next route. Rules are stored in the database, and every decision contains the number of the version used.
 
-LLM не участвует в расчёте. Если его подключить, он только формулирует текст по готовым фактам. При ошибке, таймауте или появлении посторонних чисел система использует шаблон.
+The LLM does not take part in the calculation. If connected, it only words a text from ready facts. On an error, a timeout or foreign numbers in the output the system uses a template.
 
-## Конфигурация
+## Configuration
 
-Для стандартного демо создавать `.env` не нужно: у Compose есть локальные значения по умолчанию.
+For the standard demo you do not need to create `.env`: Compose has local defaults.
 
-| Переменная | По умолчанию | Назначение |
+| Variable | Default | Purpose |
 | --- | --- | --- |
-| `DATABASE_URL` | PostgreSQL из Docker Compose | Подключение к основной БД |
-| `JWT_SECRET` | `local-demo-secret-change-me` | Подпись демо-токенов; для внешнего стенда значение нужно заменить |
-| `DEMO_SIGN_CODE` | `0000` | Код симулированного подписания |
-| `DEMO_TODAY` | `2026-10-22` | Фиксированная дата для воспроизводимого прогноза |
-| `LLM_BASE_URL` | пусто | Адрес необязательного OpenAI-совместимого API |
-| `LLM_API_KEY` | пусто | Ключ необязательного LLM API |
-| `LLM_MODEL` | пусто | Название модели |
+| `DATABASE_URL` | PostgreSQL from Docker Compose | Connection to the main database |
+| `JWT_SECRET` | `local-demo-secret-change-me` | Signature of demo tokens. Replace the value for an external stand |
+| `DEMO_SIGN_CODE` | `0000` | Code of the simulated signing |
+| `DEMO_TODAY` | `2026-10-22` | Fixed date for a reproducible forecast |
+| `LLM_BASE_URL` | empty | Address of the optional OpenAI-compatible API |
+| `LLM_API_KEY` | empty | Key of the optional LLM API |
+| `LLM_MODEL` | empty | Model name |
 
-Пример настроек находится в [.env.example](.env.example).
+An example of settings is in [.env.example](.env.example).
 
-### Необязательная локальная модель
+### Optional local model
 
-Без LLM все основные функции работают на шаблонах. Для демонстрации с открытой моделью Qwen через Ollama понадобится около 5 ГБ дополнительного места:
+Without an LLM all main functions work on templates. For a demo with the open Qwen model through Ollama you need about 5 GB of extra space:
 
 ```bash
 LLM_BASE_URL=http://ollama:11434/v1 \
@@ -161,18 +171,18 @@ LLM_MODEL=qwen2.5:7b-instruct-q4_K_M \
 docker compose --profile llm up --build
 ```
 
-## Проверки
+## Checks
 
-На каждый push и pull request GitHub Actions запускает:
+On every push and pull request GitHub Actions runs:
 
-- Ruff и backend-тесты на PostgreSQL 16;
-- сравнение скоринга всех персон с `data/reference/expected.json`;
-- TypeScript и production-сборку фронта;
-- сборку Docker Compose с нуля;
-- Playwright: путь `p3b` до выдачи, вход андеррайтера и отказ `p_stop`;
-- повторный запуск API с проверкой сохранности данных.
+- Ruff and backend tests on PostgreSQL 16;
+- comparison of scoring of all personas with `data/reference/expected.json`;
+- TypeScript and the production build of the frontend;
+- Docker Compose build from scratch;
+- Playwright: the `p3b` path to disbursement, underwriter login and the `p_stop` refusal;
+- a repeated API start with a data persistence check.
 
-Локальный браузерный прогон при запущенном стенде:
+Local browser run with the stand running:
 
 ```bash
 cd frontend
@@ -181,7 +191,7 @@ npx playwright install chromium
 npm run e2e
 ```
 
-Backend без Docker:
+Backend without Docker:
 
 ```bash
 python3 -m venv .venv
@@ -192,20 +202,20 @@ ruff check .
 python -m pytest -q
 ```
 
-Нагрузочный smoke-тест:
+Load smoke test:
 
 ```bash
 python tools/loadtest.py --base http://localhost:8080 --users 20 --seconds 60
 ```
 
-## Ограничения демо
+## Demo limitations
 
-- используются только синтетические данные;
-- внешние системы заменены локальными моками;
-- выдача денег и SMS симулируются;
-- договор помечен «ДЕМО» и не имеет юридической силы;
-- авторизация упрощена до тестовых учёток;
-- LLM необязателен и не принимает кредитных решений;
-- без удаления Docker volume предыдущие демо-заявки сохраняются между запусками.
+- only synthetic data is used;
+- external systems are replaced with local mocks;
+- money disbursement and SMS are simulated;
+- the contract is marked "DEMO" and has no legal force;
+- authorization is simplified to test accounts;
+- the LLM is optional and does not take credit decisions;
+- without deleting the Docker volume previous demo applications persist between runs.
 
-Сторонние библиотеки, контейнеры и модель перечислены в [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+Third-party libraries, containers and the model are listed in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
