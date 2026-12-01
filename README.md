@@ -2,7 +2,7 @@
 
 A prototype of a digital credit pipeline for small business. The client sees a cash flow forecast, gets an offer, submits an application and follows the decision. A bank employee works with the same application: checks the data, requests documents, makes the decision and passes large amounts to a risk manager.
 
-The project was made for the case "Smart credit cabinet for entrepreneurs" at the Alfa Hack 2026 hackathon (Alfa-Bank), online stage 19-26.10.2026. The team did not pass to the final. All people, companies, transactions and documents in the demo are fictional.
+The project was made for the case "Smart credit cabinet for entrepreneurs" at the Alfa Hack 2026 hackathon (Alfa-Bank), online stage 19-26.10.2026. All people, companies, transactions and documents in the demo are fictional.
 
 My part is the frontend: React 19, TypeScript, Vite, React Router, TanStack Query, the Alfa-Bank UI kit `@alfalab/core-components` and recharts for charts. The backend, scoring and mocks were written by other team members.
 
